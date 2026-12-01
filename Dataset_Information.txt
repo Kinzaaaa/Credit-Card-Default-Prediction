@@ -1,0 +1,64 @@
+DATASET INFORMATION
+===================
+
+Name:        Default of Credit Card Clients
+Source:      UCI Machine Learning Repository
+Link:        https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
+Original paper: I.-C. Yeh and C.-h. Lien, "The comparisons of data mining
+             techniques for the predictive accuracy of probability of default
+             of credit card clients," Expert Systems with Applications, 2009.
+             [Verify volume, pages and DOI before submission]
+File used:   default of credit card clients.xls (read with header=1)
+Licence:     Publicly available for research/educational use via UCI
+             [Check the licence shown on the UCI page and write it here]
+
+DESCRIPTION
+-----------
+Records of credit card clients in Taiwan, with demographic information,
+credit limit, six months of repayment status, bill amounts and payment
+amounts. The task is to predict whether a client defaults on payment in the
+following month.
+
+SIZE
+----
+Rows:                30,000
+Columns:             25 (ID + 23 input features + 1 target)
+Input features:      23 (the ID and the target are not counted)
+Missing values:      0
+Duplicate records:   0
+
+TARGET VARIABLE
+---------------
+default payment next month  (0 = no default, 1 = default)
+Class distribution: 23,364 no default (77.9%), 6,636 default (22.1%)
+The data is imbalanced.
+
+FEATURES
+--------
+LIMIT_BAL      Credit limit (NT dollars)
+SEX            1 = male, 2 = female
+EDUCATION      1 = graduate school, 2 = university, 3 = high school, 4 = others
+MARRIAGE       1 = married, 2 = single, 3 = others
+AGE            Age in years
+PAY_0          Repayment status, most recent month (-2 = no consumption,
+               -1 = paid in full on time, 0 = revolving credit,
+               1..8 = months of payment delay)
+PAY_2..PAY_6   Repayment status for the five earlier months (same coding)
+BILL_AMT1..6   Bill statement amounts for the last six months
+PAY_AMT1..6    Amounts paid in the last six months
+
+PREPROCESSING APPLIED
+---------------------
+1. ID column dropped (identifier only).
+2. EDUCATION values 0, 5, 6 (14 + 280 + 51 rows) merged into 4 (Others).
+3. MARRIAGE value 0 (54 rows) merged into 3 (Others).
+4. Outliers kept (genuine large bills and payments).
+5. Stratified 70/30 split: 21,000 training rows, 9,000 test rows
+   (random_state = 42).
+6. StandardScaler fitted on training data only (inside a Pipeline) for
+   Logistic Regression, KNN and Naive Bayes.
+
+NOTES
+-----
+- Column PAY_0 is the most recent month (the dataset has no PAY_1 column).
+- Negative BILL_AMT values represent credit balances, not errors.
